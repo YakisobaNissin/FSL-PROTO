@@ -1,3 +1,75 @@
+# Local FSL browser app
+
+The combined app opens Welcome, then Instructions, then the signing workspace
+on every fresh page load. Choose **Read instructions**, then **Open workspace**.
+The camera stays off until you select **Start camera**. **Help & instructions**
+reopens the guide and pauses detection or cancels recording. Close Help, then
+restart detection or record again when ready.
+
+Use even lighting with your hands and upper body clearly visible. Studio
+lighting is unnecessary; avoid deep shadows, glare, and strong backlighting.
+Fingerspelling tracks one hand. Signs uses hand and shoulder information;
+landmark detection alone does not guarantee a correct prediction, and tracking
+points are not drawn on the preview. Wait for the two-second preparation
+countdown, then perform one complete sign at a controlled, comfortable pace
+within the four-second recording. Do not rush or repeat it within the window.
+
+Workspace keyboard shortcuts (enabled by the **Keyboard shortcuts** switch):
+
+| Key | Action outside editable fields and focused controls |
+| --- | --- |
+| Space | Add a word break after accepted letters/signs |
+| Enter | Add the currently reviewed sign once |
+| Backspace | Delete the last character |
+| Escape | Cancel preparation or recording; close Help when open |
+
+Letters still add automatically. Shortcuts ignore held-key repeats and leave
+normal typing and focused buttons alone. Use Tab and Shift+Tab to navigate
+controls, and Enter or Space to activate buttons. All actions have visible
+controls, including when shortcuts are switched off. The draft is preserved
+in this browser across reloads.
+
+From this folder in Windows PowerShell, run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Launch-FSL.ps1
+```
+
+The launcher uses 64-bit Python 3.12, installs the dependencies into two local
+environments on first launch, and opens http://127.0.0.1:5000. Internet access
+is needed for the first installation. If the older CNN app is running, stop it
+first to free port 5000. Press Ctrl+C in the launcher terminal to stop this app.
+
+The app uses the 20-sign conversational bundle in `models/conversational/`
+when available. Keep the original 105-sign bundle in `export/`. To use it
+explicitly, set `$env:FSL_SIGNS_VOCAB = "full"` before launching.
+Keep the alphabet demo's `fsl_landmark_svm.joblib`, `hand_landmarker.task`,
+and `labels.json` in `models/fingerspelling/`. The alphabet and Signs models use different
+scikit-learn versions, so their classifiers load in separate processes.
+
+In **Fingerspelling**, press **Start detection** and hold each letter steady
+until it appears in the text. Lower your hand briefly to enter the same
+letter twice. Press **Stop detection** to pause.
+
+In **Signs**, press **Record sign**, wait for the countdown, and perform
+one sign within four seconds. Review the prediction and choose **Add sign**
+or **Record again**. The conversational mode skips recordings with little
+hand movement. The SVM margin shows the prediction's decision score minus
+the highest score for another sign, in score units.
+
+Switching modes stops the current detection or recording.
+Both modes use the same editable text field. The draft stays in this browser
+and video frames are kept in memory. To use another camera, set
+`$env:FSL_CAMERA_INDEX = "1"` before launching.
+
+Signs mode recognizes individual signs and phrases from FSL-105. The
+conversational SVM scored 81/83 (97.59%) on the official 20-sign test subset.
+The original SVM scored 373/426 (87.56%) across all 105 signs. Webcam
+performance depends on the signer and camera setup. The original CNN app below is a
+separate entry point.
+
+---
+
 # FSL-PROTO — Filipino Sign Language Alphabet Classifier
 
 A minimal Flask app for testing a trained Keras CNN that classifies Filipino
@@ -145,4 +217,3 @@ local environment or generated files; each teammate recreates the environment
 from `requirements.txt`. The app, requirements, README, model, and label map are
 not excluded. Ignoring files does not delete them or remove files already tracked
 by Git.
-

@@ -1,5 +1,9 @@
 # Each teammate recreates this environment using requirements.txt.
 .venv/
+.venv-browser/
+.venv-letters/
+models/fingerspelling/
+models/conversational/
 
 # Generated Python caches and bytecode.
 __pycache__/

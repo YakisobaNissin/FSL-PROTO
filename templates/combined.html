@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSL to Text</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='combined.css') }}">
+  <script defer src="{{ url_for('static', filename='combined.js') }}"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace-title">Skip to workspace</a>
+  <main>
+    <header class="brand"><span>FSL to Text</span><span class="brand-note">A local signing workspace</span></header>
+    <nav class="steps" aria-label="Setup progress"><span id="step-welcome" aria-current="step">Welcome</span><span id="step-guide">Instructions</span><span id="step-workspace">Workspace</span></nav>
+    <section id="welcome-screen" class="intro" aria-labelledby="welcome-title">
+      <p class="eyebrow">Your hands. Your words.</p>
+      <h1 id="welcome-title" tabindex="-1">Make room for<br>what you want to say.</h1>
+      <p class="lead">Turn Filipino Sign Language letters and supported signs into an editable draft. Fingerspell a word, or record a sign and review the result.</p>
+      <button id="read-guide" class="primary" type="button">Read instructions</button>
+      <p class="quiet">The camera stays off until you choose to start it.</p>
+      <div class="intro-note"><strong>Two ways to write</strong><p>Hold a letter steady for automatic entry. Record one sign at a time, then choose whether to add it.</p></div>
+    </section>
+    <section id="guide-screen" class="guide" hidden aria-labelledby="guide-title">
+      <h1 id="guide-title" tabindex="-1">Before you sign</h1>
+      <p class="lead">Give the camera a clear view and yourself enough time.</p>
+      <div id="guide-content">
+        <section><h2>Fingerspelling</h2><p>Show one hand clearly. Start detection and hold each letter steady until it appears in your text. Lower your hand briefly before repeating the same letter.</p></section>
+        <section><h2>One sign per recording</h2><p>Keep your shoulders and signing hands in view. After pressing Record sign, wait for the <span data-prepare>2</span>-second preparation countdown. Then perform one complete sign at a comfortable, controlled pace within the <span data-record>4</span>-second window. Avoid rushing or repeating it. Review the prediction before adding it.</p></section>
+        <section><h2>Clear, even lighting</h2><p>You do not need studio lighting. Keep your hands and upper body clearly visible. Avoid deep shadows, strong backlighting, and glare. Detecting hand and shoulder landmarks helps the model, but does not guarantee the right prediction. Tracking points are not drawn on the preview.</p></section>
+        <section><h2>Keep your hands near the keyboard</h2><p>Letters add automatically. Outside text fields and buttons, press <kbd>Space</kbd> for a word break, <kbd>Enter</kbd> to add a reviewed sign, or <kbd>Backspace</kbd> to delete the last character. <kbd>Escape</kbd> cancels recording. You can turn shortcuts off.</p></section>
+      </div>
+      <div class="actions"><button id="guide-back" type="button">Back</button><button id="open-workspace" class="primary" type="button">Open workspace</button></div>
+    </section>
+    <section id="workspace-screen" hidden aria-labelledby="workspace-title">
+    <header class="title">
+      <div>
+      <h1 id="workspace-title" tabindex="-1">Your signing workspace</h1>
+      <p>Watch the prediction. Build your message.</p></div><button id="help" type="button">Help &amp; instructions</button>
+    </header>
+    <div class="workspace">
+      <section aria-labelledby="camera-title">
+        <div class="section-head">
+          <h2 id="camera-title">Camera</h2>
+          <button id="camera-toggle" type="button">Start camera</button>
+        </div>
+        <div class="preview">
+          <img id="preview" alt="Live webcam preview" hidden>
+          <p id="preview-empty">Camera is off</p>
+        </div>
+        <div class="mode-picker" role="group" aria-label="Recognition mode">
+          <button type="button" data-mode="letters" aria-pressed="true">Fingerspelling</button>
+          <button type="button" data-mode="signs" aria-pressed="false">Signs</button>
+        </div>
+        <p id="instructions">Hold each letter steady until it appears in your text. Lower your hand briefly to repeat a letter.</p>
+        <div class="result">
+          <p id="status" role="status">Start the camera to begin.</p>
+          <p id="prediction" hidden></p>
+          <p id="score" hidden></p>
+          <p id="countdown" aria-hidden="true" hidden></p>
+          <label id="progress-label" for="record-progress" hidden>Recording progress</label>
+          <progress id="record-progress" max="4" value="0" hidden></progress>
+        </div>
+        <div class="actions">
+          <button id="detection-toggle" type="button" class="primary" disabled>Start detection</button>
+          <button id="record" type="button" class="primary" hidden>Record sign</button>
+          <button id="cancel" type="button" hidden>Cancel recording</button>
+          <button id="accept" type="button" class="primary" hidden>Add sign</button>
+          <button id="mirror" type="button" aria-pressed="false">Mirror hand input</button>
+        </div>
+      </section>
+      <section class="text-panel" aria-labelledby="text-title">
+        <h2 id="text-title"><label for="draft">Your text</label></h2>
+        <textarea id="draft" rows="10" placeholder="Detected letters and signs appear here."></textarea>
+        <div class="actions">
+          <button id="space" type="button">Space</button>
+          <button id="backspace" type="button">Backspace</button>
+          <button id="clear" type="button">Clear</button>
+          <button id="copy" type="button">Copy</button>
+        </div>
+        <p id="text-status" role="status"></p>
+        <label class="shortcut-toggle"><input id="shortcuts" type="checkbox" checked> Keyboard shortcuts</label>
+        <p class="shortcut-hints"><kbd>Space</kbd> word break · <kbd>Enter</kbd> add sign<br><kbd>Backspace</kbd> delete · <kbd>Esc</kbd> cancel</p>
+      </section>
+    </div>
+    </section>
+    <dialog id="help-dialog" aria-labelledby="help-title"><div class="section-head"><h2 id="help-title">Signing instructions</h2><button id="close-help" type="button">Close</button></div><p>Recognition is paused. Close this guide, then start detection or record again when ready.</p><div id="help-content"></div></dialog>
+  </main>
+</body>
+</html>
