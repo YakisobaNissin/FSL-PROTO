@@ -1,0 +1,166 @@
+{
+  "run_id": "23a3fb763e2a4380b6a5cc02478a4556",
+  "fresh_feature_extraction": true,
+  "fresh_classifier_training": true,
+  "target": 0.7,
+  "categories": [
+    "GREETING",
+    "SURVIVAL"
+  ],
+  "expected_clips": {
+    "train": 331,
+    "test": 83
+  },
+  "dataset_sha256": "85c32f3e39dc3b0b0ed1a2bdd4dc1be4e3a21466272c4a0521325fc024c56b85",
+  "train_clips": 331,
+  "cross_validation_accuracy": 0.9216644052464948,
+  "best_parameters": {
+    "model__C": 100,
+    "model__gamma": "auto"
+  },
+  "test": {
+    "attempts": 83,
+    "correct": 81,
+    "missed": 0,
+    "top1_accuracy": 0.9759036144578314,
+    "accuracy_on_usable_clips": 0.9759036144578314,
+    "macro_f1": 0.9773015873015873,
+    "per_sign": {
+      "GOOD MORNING": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "GOOD AFTERNOON": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "GOOD EVENING": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "HELLO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "HOW ARE YOU": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "IM FINE": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "NICE TO MEET YOU": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 5.0
+      },
+      "THANK YOU": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "YOURE WELCOME": {
+        "precision": 1.0,
+        "recall": 0.75,
+        "f1-score": 0.8571428571428571,
+        "support": 4.0
+      },
+      "SEE YOU TOMORROW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "UNDERSTAND": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "DON'T UNDERSTAND": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "KNOW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "DON'T KNOW": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "NO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "YES": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "WRONG": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "CORRECT": {
+        "precision": 0.8,
+        "recall": 0.8,
+        "f1-score": 0.8,
+        "support": 5.0
+      },
+      "SLOW": {
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1-score": 0.8888888888888888,
+        "support": 4.0
+      },
+      "FAST": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 4.0
+      },
+      "accuracy": 0.9759036144578314,
+      "macro avg": {
+        "precision": 0.9800000000000001,
+        "recall": 0.9775,
+        "f1-score": 0.9773015873015873,
+        "support": 83.0
+      },
+      "weighted avg": {
+        "precision": 0.9783132530120482,
+        "recall": 0.9759036144578314,
+        "f1-score": 0.9757123733027347,
+        "support": 83.0
+      }
+    }
+  },
+  "train_tracking_failures": {},
+  "test_tracking_failures": {}
+}
