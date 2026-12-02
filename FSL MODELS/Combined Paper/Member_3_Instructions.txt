@@ -1,0 +1,39 @@
+MEMBER 3 — VIDEO DEMO ONLY
+Target: about 4–4.5 minutes total. No paper editing is assigned in this file.
+
+RECORD TWO PARTS
+Your opening goes before Member 1. Your results and conclusion go after
+Member 2's application demonstration.
+
+PART 1 — INTRODUCTION (ABOUT 1–1.5 MINUTES)
+Record a simple title/overview slide with narration. State the project
+title, group members, communication problem, objectives, and intended
+users. Base the explanation on the paper's Introduction. Explain that
+the system recognizes 26 letter labels and 20 isolated conversational
+signs and converts predictions into editable text.
+
+PART 2 — RESULTS AND CONCLUSION (ABOUT 3 MINUTES)
+Screen-record the results table and both confusion matrices from the
+paper or use their original image files in readable slides. You do not
+need to run Colab or train a model for this segment. Member 1 covers
+notebook execution and Member 2 demonstrates the working app.
+
+Explain:
+- Fingerspelling: 1,712/1,745 usable test images = 98.11% accuracy.
+- Conversational: 81/83 test clips = 97.59% accuracy; zero missed clips.
+- 92.17% is conversational cross-validation accuracy from development,
+  separate from its official held-out test result.
+- In each confusion matrix, rows are actual labels, columns are predicted
+  labels, diagonal cells are correct, and other cells represent errors.
+- Discuss one actual error, such as YOURE WELCOME predicted as CORRECT.
+
+Use the paper's Conclusion and Recommendations for your closing summary.
+Briefly state the contribution, main limitation, and recommended future
+testing. Do not invent new findings or recommendations. Dataset test
+accuracy is different from a webcam probability or decision-score gap.
+
+WHAT TO SEND
+Send the narrated opening and closing recordings, clearly named and
+totaling about 4–4.5 minutes. Use 1080p if possible (720p minimum). Make
+the table and matrix labels readable; zoom or crop to the part being
+explained. Do not read the paper word for word or explain every matrix cell.

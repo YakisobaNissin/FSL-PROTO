@@ -1,0 +1,42 @@
+MEMBER 1 — VIDEO DEMO ONLY
+Target: about 4.5–5 minutes. No paper editing is assigned in this file.
+
+WHAT TO RECORD
+Record your screen with narration while showing both final SVM notebooks
+in Google Colab. Show only the relevant cells and outputs, not every cell.
+Use the SVM versions used for the paper, not older CNN/Conv1D notebooks.
+
+RECORDING ORDER
+1. DATASETS: Introduce the FSL Dataset from japorton on Kaggle for letter
+   images and the selected 20-sign subset of Tupal's FSL-105 version 2.
+   Show a few actual letter images and briefly play one sign clip. Show
+   the class counts and training/validation/test counts from the paper.
+
+2. PREPROCESSING: In Colab, show the cells that read inputs, extract
+   MediaPipe landmarks, normalize coordinates, and construct features.
+   Explain 63 values per letter image and 2,128 per conversational clip.
+   Use a landmark illustration to make this easier to understand.
+   Explain that fingerspelling augmentation applies only to training data.
+
+3. MODEL TRAINING: Show the SVM fitting cells in both notebooks. Explain
+   RBF SVM briefly, then highlight the difference: fingerspelling uses
+   specified settings; conversational recognition uses a scaler and
+   five-fold parameter search. Use the actual settings in the notebook.
+   Explain the shared steps once instead of repeating the full explanation.
+
+DO THE NOTEBOOKS NEED TO RUN?
+The instructions require actual algorithm execution but do not explicitly
+require retraining in the video. For the training explanation, you may
+show the completed Colab cells and their genuine outputs. Do not pretend
+that existing outputs were newly generated during the recording.
+
+For clearer evidence of execution using the actual dataset, also record
+a short saved-model prediction/evaluation cell running on actual dataset
+samples or prepared test features. This does not require retraining or
+repeating the full landmark-extraction process. Show its resulting output.
+If a cell takes a long time, trim the wait and label the time cut honestly.
+
+WHAT TO SEND
+Send one narrated screen recording, about 4.5–5 minutes, preferably 1080p
+(720p minimum). Keep code and output readable. Member 2 explains app code
+and demonstrates the app; Member 3 interprets the evaluation results.
